@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+
+# Videos and frames of real people from UCF101: not redistributed here
+data/
+analysis/*.jpg
