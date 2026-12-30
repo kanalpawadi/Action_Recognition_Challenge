@@ -2,6 +2,8 @@
 
 Takes a video and predicts jump_rope, jumping_jack, lunge or squat.
 
+**Live demo:** https://actionrecognitionchallenge-6k.streamlit.app/ (it may need a few minutes to wake up)
+
 ## Set up (Python 3.10, PowerShell)
 
     python -m venv .venv
