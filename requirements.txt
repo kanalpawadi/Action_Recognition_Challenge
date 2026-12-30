@@ -1,7 +1,11 @@
-torch==2.9.1
-torchvision==0.24.1
+# Linux (Streamlit Cloud): CPU-only builds, much smaller than the default GPU ones
+torch @ https://download.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; platform_system == "Linux" and python_version == "3.12"
+torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.24.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; platform_system == "Linux" and python_version == "3.12"
+torch==2.9.1 ; platform_system != "Linux" or python_version != "3.12"
+torchvision==0.24.1 ; platform_system != "Linux" or python_version != "3.12"
 scikit-learn==1.7.2
 numpy==2.2.6
-opencv-python
+opencv-python-headless
 scipy
 joblib
+streamlit
