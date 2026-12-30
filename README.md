@@ -2,8 +2,6 @@
 
 Takes a video and predicts jump_rope, jumping_jack, lunge or squat.
 
-**Live demo:** https://actionrecognitionchallenge-6k.streamlit.app/ (it may need a few minutes to wake up)
-
 ## Set up (Python 3.10, PowerShell)
 
     python -m venv .venv
@@ -16,11 +14,8 @@ The videos are not in this repository. To rebuild from them, put the challenge's
 ## Run (from this folder)
 
     .venv\Scripts\python.exe predict.py path\to\video.mp4
-    .venv\Scripts\python.exe app.py         # demo page at http://127.0.0.1:8765
     .venv\Scripts\python.exe train.py       # cross-validate, fit, save
     .venv\Scripts\python.exe evaluate.py    # score the 12 test clips
-
-    .venv\Scripts\python.exe -m streamlit run streamlit_app.py    # online version, run locally
 
 Delete features_train.npz and features_test.npz after changing features.py.
 
@@ -83,13 +78,6 @@ A clip is accepted only if its features are close enough (cosine similarity) to 
 - The rule was the best of 8 compared on these same training clips, so 57% is somewhat optimistic.
 - It has not been tested on real videos of other activities.
 - To catch more unknowns, raise REJECT in unknown.py and rerun train.py. More real exercise clips will then be flagged too.
-
-## Deploy on Streamlit Community Cloud
-
-1. Sign in at https://share.streamlit.io with GitHub and choose Create app.
-2. Repository `kanalpawadi/Action_Recognition_Challenge`, branch `main`, main file `streamlit_app.py`.
-3. In Advanced settings choose **Python 3.12**. The CPU-only PyTorch builds in requirements.txt are for that version.
-4. Deploy. The app used about 1.45 GB of memory at its peak in a local Windows test.
 
 ## Data and credits
 
